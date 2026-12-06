@@ -83,6 +83,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function createConfetti() {
         const confettiCount = 100;
         const confetti = document.getElementById('celebration-banner');
+        const fragment = document.createDocumentFragment();
+
+        confetti.querySelectorAll('.confetti').forEach(el => el.remove());
 
         for (let i = 0; i < confettiCount; i++) {
             let confetto = document.createElement('div');
@@ -90,8 +93,9 @@ document.addEventListener('DOMContentLoaded', function() {
             confetto.style.left = `${Math.random() * 100}%`;
             confetto.style.animationDelay = `${Math.random() * 2}s`;
             confetto.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-            confetti.appendChild(confetto);
+            fragment.appendChild(confetto);
         }
+        confetti.appendChild(fragment);
     }
 
     // Initialize the stack with default items on page load
